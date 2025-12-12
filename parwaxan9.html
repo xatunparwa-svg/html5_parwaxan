@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ckb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HTML5 Demo — Video, Audio, Canvas</title>
+  <style>
+    :root{ --bg:#0b0f14; --panel:#121821; --text:#e7eef6; --accent:#3b82f6; }
+    *{ box-sizing:border-box }
+    body{ margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+          background:#0b0f14; color:var(--text); padding:20px; line-height:1.6 }
+    h1{ margin:0 0 16px }
+    h2{ margin:0 0 12px; font-size:20px }
+    section{ background:var(--panel); border:1px solid #1e293b; border-radius:12px;
+             padding:16px; margin-bottom:16px }
+    .row{ display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+    video,audio,iframe{ border-radius:10px; background:#0d1420 }
+    button{ background:var(--accent); color:#fff; border:none; border-radius:8px;
+            padding:8px 12px; cursor:pointer; transition:0.2s }
+    button:hover{ background:#2563eb; transform:scale(1.05) }
+    button:active{ transform:scale(0.95) }
+    input[type="range"]{ width:160px }
+    canvas{ background:#0d1420; border-radius:10px }
+    .note{ font-size:13px; opacity:.8; margin-top:8px }
+    .explanation{ background:#1e293b; padding:12px; border-radius:8px; margin-top:12px;
+                  font-size:14px; border-left:3px solid var(--accent) }
+    .explanation h3{ margin:0 0 8px; font-size:15px; color:var(--accent) }
+    .code{ background:#0d1420; padding:4px 8px; border-radius:4px; 
+           font-family:monospace; color:#10b981 }
+  </style>
+</head>
+<body>
+  <h1>دیمۆی HTML5: ڤیدیۆ + ئاودیو + کەنڤاس</h1>
+
+  <!-- VIDEO -->
+  <section aria-label="دیمۆی ڤیدیۆ">
+    <h2>1️⃣ ڤیدیۆ - فیلمی کارتۆن</h2>
+    <div class="row" style="flex-direction:column; align-items:flex-start">
+      <div style="width:100%; max-width:640px; background:#1a1a1a; padding:20px; border-radius:10px; text-align:center">
+        <video id="vid" width="100%" height="360" controls preload="metadata" style="border-radius:10px; background:#000">
+          <source src="Kartony Kurdy Mally Pshila  کارتۆنی کوردی ماڵی پشیلە.mp4" type="video/mp4">
+          <source src="Kartony Kurdy Mally Pshila  کارتۆنی کوردی ماڵی پشیلە.mp4" type="video/mp4">
+          <source src="Kartony Kurdy Mally Pshila  کارتۆنی کوردی ماڵی پشیلە.mp4" type="video/mp4">
+          وێبگەڕەکەت تاگی ڤیدیۆ پشتگیری ناکات.
+        </video>
+        <div id="videoStatus" style="margin-top:10px; padding:10px; background:#2a2a2a; border-radius:5px; color:#fff; font-size:14px">
+          🔄 ڤیدیۆ بارگیری دەکرێت...
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <button id="playV" type="button" style="font-size:16px">▶️ پەخش</button>
+        <button id="pauseV" type="button" style="font-size:16px">⏸️ وەستان</button>
+        <button id="skip" type="button">⏩ +10 چرکە</button>
+        <button id="back" type="button">⏪ -5 چرکە</button>
+        <button id="reloadV" type="button" style="background:#dc3545">🔄 بارکردنەوە</button>
+        <span class="note" id="vt" style="margin-right:12px; font-weight:bold">0:00 / 0:00</span>
+      </div>
+      <div style="margin-top:12px">
+        <p class="note">🎬 فیلمی کارتۆنی Big Buck Bunny</p>
+        <p class="note" style="color:#ffc107">⚠️ ئەگەر ڤیدیۆ نابینیت، کلیک لە دوگمەی "بارکردنەوە" بکە</p>
+      </div>
+    </div>
+    
+    <div class="explanation">
+      <h3>📖 ڕوونکردنەوەی تاگی &lt;video&gt;</h3>
+      <p><strong>بۆچی بەکاردێت:</strong> بۆ نیشاندانی ڤیدیۆ لە پەیجی وێب بەبێ پێویستی بە پلاگین.</p>
+      
+      <p><strong>چۆن کاردەکات:</strong></p>
+      <ul style="margin:8px 0; padding-right:20px">
+        <li><span class="code">&lt;video&gt;</span> - تاگی سەرەکی بۆ دەستپێکردنی ڤیدیۆ</li>
+        <li><span class="code">controls</span> - دوگمەکانی پەخش/وەستان و دەنگ پیشان دەدات</li>
+        <li><span class="code">width/height</span> - قەبارەی ڤیدیۆ دیاری دەکات</li>
+        <li><span class="code">&lt;source src="..."&gt;</span> - لینکی فایلی ڤیدیۆ</li>
+        <li><span class="code">type="video/mp4"</span> - جۆری فایل دیاری دەکات</li>
+      </ul>
+      
+      <p><strong>نموونەی کۆد:</strong></p>
+      <pre style="background:#0d1420; padding:8px; border-radius:4px; overflow-x:auto"><code>&lt;video width="640" height="360" controls&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</code></pre>
+      
+      <p class="note" style="margin-top:8px">ڤیدیۆی نموونە:  - فیلمی کارتۆنی کوردی</p>
+    </div>
+  </section>
+
+  <!-- AUDIO -->
+  <section aria-label="دیمۆی ئاودیو">
+    <h2>2️⃣ ئاودیو (Audio)</h2>
+    <div class="row">
+      <audio id="aud" controls style="width:400px">
+        <source src="سورة النبأ محمد اللحيدان [e3xh2Q6He7U].mp3" type="audio/mpeg">
+        <source src="سورة النبأ محمد اللحيدان [e3xh2Q6He7U].mp3" type="audio/mpeg">
+        وێبگەڕەکەت تاگی ئاودیو پشتگیری ناکات.
+      </audio>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="mute" type="button">بێدەنگ/دەنگ</button>
+      <label class="note" for="vol">دەنگ:</label>
+      <input id="vol" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="دەنگ">
+      <span class="note" id="at">0:00 / 0:00</span>
+    </div>
+    
+    <div class="explanation">
+      <h3>📖 ڕوونکردنەوەی تاگی &lt;audio&gt;</h3>
+      <p><strong>بۆچی بەکاردێت:</strong> بۆ پەخشکردنی دەنگ و مۆسیقا لە پەیجی وێب.</p>
+      
+      <p><strong>چۆن کاردەکات:</strong></p>
+      <ul style="margin:8px 0; padding-right:20px">
+        <li><span class="code">&lt;audio&gt;</span> - تاگی سەرەکی بۆ دەستپێکردنی دەنگ</li>
+        <li><span class="code">controls</span> - دوگمەکانی play/pause پیشان دەدات</li>
+        <li><span class="code">&lt;source src="..."&gt;</span> - لینکی فایلی دەنگ</li>
+        <li><span class="code">type="audio/mpeg"</span> - جۆری فایل (MP3)</li>
+        <li>دەتوانیت چەند <span class="code">&lt;source&gt;</span> زیادبکەیت وەک backup</li>
+      </ul>
+      
+      <p><strong>کۆنترۆڵکردنی دەنگ بە JavaScript:</strong></p>
+      <pre style="background:#0d1420; padding:8px; border-radius:4px; overflow-x:auto"><code>const audio = document.getElementById('aud');
+audio.play();        // پەخشکردن
+audio.pause();       // وەستاندن
+audio.volume = 0.5;  // ڕێکخستنی دەنگ (0-1)
+audio.muted = true;  // بێدەنگکردن</code></pre>
+      
+      <p class="note" style="margin-top:8px">سورەتی النبأ (عَمَّ یَتَسَاءَلُونَ) - بە دەنگی محمد اللحیدان</p>
+    </div>
+  </section>
+
+  <!-- CANVAS -->
+  <section aria-label="دیمۆی کەنڤاس">
+    <h2>3️⃣ کەنڤاس (Canvas)</h2>
+    <canvas id="myCanvas" width="600" height="300"></canvas>
+    
+    <div class="explanation">
+      <h3>📖 ڕوونکردنەوەی تاگی &lt;canvas&gt;</h3>
+      <p><strong>بۆچی بەکاردێت:</strong> بۆ کێشانی گرافیک، ئەنیمەیشن، یاری و ڤیزواڵیزەیشن بە JavaScript.</p>
+      
+      <p><strong>چۆن کاردەکات:</strong></p>
+      <ul style="margin:8px 0; padding-right:20px">
+        <li><span class="code">&lt;canvas&gt;</span> - تاگی سەرەکی کە ناوچەیەکی واڵا دروستدەکات</li>
+        <li><span class="code">width/height</span> - قەبارەی canvas بە pixel</li>
+        <li><span class="code">getContext('2d')</span> - API بۆ کێشانی 2D</li>
+        <li>هەموو کێشانەکان بە JavaScript ئەنجام دەدرێن</li>
+      </ul>
+      
+      <p><strong>نموونەی کێشان:</strong></p>
+      <pre style="background:#0d1420; padding:8px; border-radius:4px; overflow-x:auto"><code>const canvas = document.getElementById('myCanvas');
+const ctx = canvas.getContext('2d');
+
+// کێشانی ڕێکخستراو
+ctx.fillStyle = '#3b82f6';     // ڕەنگ
+ctx.fillRect(10, 10, 100, 50); // کێشانی ڕێکخستراو
+
+// کێشانی بازنە
+ctx.beginPath();
+ctx.arc(150, 35, 20, 0, Math.PI * 2);
+ctx.fill();                     // پڕکردنەوە
+
+// نووسینی تێکست
+ctx.fillStyle = '#fff';
+ctx.font = '20px Arial';
+ctx.fillText('سڵاو!', 200, 40);</code></pre>
+      
+      <p class="note" style="margin-top:8px">لە نموونەی سەرەوە: ئاسمانێکی ڕاستەقینە بە ئەستێرە، مانگ، هەورە جوڵاوەکان و چیاکان دەبینیت</p>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Helper function
+      const fmt = (s) => {
+        if (!isFinite(s) || s < 0) s = 0;
+        const m = Math.floor(s/60), r = Math.floor(s%60);
+        return `${m}:${String(r).padStart(2,'0')}`;
+      };
+
+      // ========== VIDEO ==========
+      const vid = document.getElementById('vid');
+      const vt = document.getElementById('vt');
+      const playV = document.getElementById('playV');
+      const pauseV = document.getElementById('pauseV');
+      const skip = document.getElementById('skip');
+      const back = document.getElementById('back');
+      const reloadV = document.getElementById('reloadV');
+      const videoStatus = document.getElementById('videoStatus');
+
+      if (vid && vt && playV && pauseV && skip && back && reloadV) {
+        // Play button
+        playV.addEventListener('click', () => {
+          vid.play().catch(err => {
+            console.log('Play error:', err);
+            videoStatus.textContent = '❌ هەڵە لە پەخشکردن - تکایە بارکردنەوە بکە';
+            videoStatus.style.background = '#dc3545';
+          });
+        });
+        
+        // Pause button
+        pauseV.addEventListener('click', () => {
+          vid.pause();
+        });
+        
+        // Skip button
+        skip.addEventListener('click', () => {
+          if (isFinite(vid.duration)) {
+            vid.currentTime = Math.min(vid.currentTime + 10, vid.duration);
+          }
+        });
+        
+        // Back button
+        back.addEventListener('click', () => {
+          vid.currentTime = Math.max(vid.currentTime - 5, 0);
+        });
+        
+        // Reload button
+        reloadV.addEventListener('click', () => {
+          videoStatus.textContent = '🔄 بارکردنەوە...';
+          videoStatus.style.background = '#ffc107';
+          vid.load();
+        });
+        
+        // Time update
+        vid.addEventListener('timeupdate', () => {
+          vt.textContent = `${fmt(vid.currentTime)} / ${fmt(vid.duration||0)}`;
+        });
+        
+        // Loaded metadata
+        vid.addEventListener('loadedmetadata', () => {
+          vt.textContent = `${fmt(0)} / ${fmt(vid.duration||0)}`;
+          videoStatus.textContent = '✅ ڤیدیۆ ئامادەیە - کلیک لە پەخش بکە';
+          videoStatus.style.background = '#28a745';
+        });
+        
+        // Can play
+        vid.addEventListener('canplay', () => {
+          videoStatus.textContent = '✅ ڤیدیۆ بارکرا - ئامادەیە بۆ پەخش';
+          videoStatus.style.background = '#28a745';
+        });
+        
+        // Loading
+        vid.addEventListener('loadstart', () => {
+          videoStatus.textContent = '⏳ بارکردن دەستپێکرد...';
+          videoStatus.style.background = '#2196f3';
+        });
+        
+        // Progress
+        vid.addEventListener('progress', () => {
+          if (vid.buffered.length > 0) {
+            const percent = Math.round((vid.buffered.end(0) / vid.duration) * 100);
+            if (!isNaN(percent)) {
+              videoStatus.textContent = `📥 بارکردن: ${percent}%`;
+              videoStatus.style.background = '#2196f3';
+            }
+          }
+        });
+
+        // Error handling
+        vid.addEventListener('error', (e) => {
+          console.log('Video error:', e);
+          videoStatus.textContent = '❌ هەڵە لە بارکردنی ڤیدیۆ - کلیک لە "بارکردنەوە" بکە';
+          videoStatus.style.background = '#dc3545';
+          vt.textContent = 'هەڵە';
+        });
+      }
+
+      // ========== AUDIO ==========
+      const aud = document.getElementById('aud');
+      const at = document.getElementById('at');
+      const mute = document.getElementById('mute');
+      const vol = document.getElementById('vol');
+
+      if (aud && at && mute && vol) {
+        mute.addEventListener('click', () => { 
+          aud.muted = !aud.muted; 
+        });
+        
+        vol.addEventListener('input', (e) => {
+          const v = Number(e.target.value);
+          aud.volume = Math.min(Math.max(v, 0), 1);
+        });
+        
+        aud.addEventListener('timeupdate', () => {
+          at.textContent = `${fmt(aud.currentTime)} / ${fmt(aud.duration||0)}`;
+        });
+        
+        aud.addEventListener('loadedmetadata', () => {
+          at.textContent = `${fmt(0)} / ${fmt(aud.duration||0)}`;
+          aud.volume = 0.7;
+        });
+
+        aud.addEventListener('error', (e) => {
+          console.log('Audio error:', e);
+          at.textContent = 'هەڵە لە بارکردنی دەنگ';
+        });
+      }
+
+      // ========== CANVAS - Realistic Sky ==========
+      const canvas = document.getElementById('myCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let t = 0;
+        const stars = [];
+        const shootingStars = [];
+        
+        // Create stars
+        for (let i = 0; i < 150; i++) {
+          stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * 200,
+            size: Math.random() * 1.5 + 0.5,
+            brightness: Math.random(),
+            twinkleSpeed: Math.random() * 0.02 + 0.01
+          });
+        }
+        
+        // Create shooting star occasionally
+        function createShootingStar() {
+          if (Math.random() < 0.01) {
+            shootingStars.push({
+              x: Math.random() * canvas.width,
+              y: Math.random() * 100,
+              length: 30 + Math.random() * 50,
+              speed: 3 + Math.random() * 2,
+              life: 60
+            });
+          }
+        }
+
+        function draw() {
+          // Night sky gradient (darker at top)
+          const skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+          skyGrad.addColorStop(0, '#000814');
+          skyGrad.addColorStop(0.4, '#001d3d');
+          skyGrad.addColorStop(0.7, '#003566');
+          skyGrad.addColorStop(1, '#0a1128');
+          ctx.fillStyle = skyGrad;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // Milky Way effect
+          ctx.fillStyle = 'rgba(100, 120, 150, 0.1)';
+          ctx.beginPath();
+          for (let i = 0; i < 5; i++) {
+            ctx.ellipse(canvas.width / 2, 100, 200 + i * 30, 40 + i * 10, 0.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Stars with twinkling
+          stars.forEach(star => {
+            star.brightness += star.twinkleSpeed;
+            if (star.brightness > 1 || star.brightness < 0) {
+              star.twinkleSpeed *= -1;
+            }
+            
+            const brightness = Math.max(0, Math.min(1, star.brightness));
+            ctx.fillStyle = `rgba(255, 255, 255, ${brightness * 0.9})`;
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Glow for bigger stars
+            if (star.size > 1.2) {
+              ctx.fillStyle = `rgba(255, 255, 255, ${brightness * 0.2})`;
+              ctx.beginPath();
+              ctx.arc(star.x, star.y, star.size * 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+
+          // Shooting stars
+          createShootingStar();
+          shootingStars.forEach((star, index) => {
+            if (star.life <= 0) {
+              shootingStars.splice(index, 1);
+              return;
+            }
+            
+            const grad = ctx.createLinearGradient(star.x, star.y, star.x - star.length, star.y + star.length);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 0.8)');
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(star.x, star.y);
+            ctx.lineTo(star.x - star.length, star.y + star.length);
+            ctx.stroke();
+            
+            star.x += star.speed;
+            star.y += star.speed;
+            star.life--;
+          });
+
+          // Moon with realistic texture
+          const moonX = 480;
+          const moonY = 70;
+          const moonRadius = 35;
+          
+          // Moon glow
+          const moonGlow = ctx.createRadialGradient(moonX, moonY, moonRadius * 0.5, moonX, moonY, moonRadius * 2);
+          moonGlow.addColorStop(0, 'rgba(240, 230, 140, 0.3)');
+          moonGlow.addColorStop(1, 'rgba(240, 230, 140, 0)');
+          ctx.fillStyle = moonGlow;
+          ctx.beginPath();
+          ctx.arc(moonX, moonY, moonRadius * 2, 0, Math.PI * 2);
+          ctx.fill();
+          
+          // Moon body
+          ctx.fillStyle = '#f0e68c';
+          ctx.beginPath();
+          ctx.arc(moonX, moonY, moonRadius, 0, Math.PI * 2);
+          ctx.fill();
+          
+          // Moon craters
+          ctx.fillStyle = 'rgba(200, 190, 120, 0.3)';
+          ctx.beginPath();
+          ctx.arc(moonX - 8, moonY - 5, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(moonX + 10, moonY + 8, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(moonX - 3, moonY + 12, 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Mountains in silhouette
+          ctx.fillStyle = '#0a0e27';
+          ctx.beginPath();
+          ctx.moveTo(0, canvas.height);
+          ctx.lineTo(0, 220);
+          ctx.lineTo(100, 180);
+          ctx.lineTo(180, 200);
+          ctx.lineTo(250, 160);
+          ctx.lineTo(320, 190);
+          ctx.lineTo(400, 170);
+          ctx.lineTo(480, 200);
+          ctx.lineTo(550, 180);
+          ctx.lineTo(canvas.width, 210);
+          ctx.lineTo(canvas.width, canvas.height);
+          ctx.closePath();
+          ctx.fill();
+          
+          // Darker mountain layer
+          ctx.fillStyle = '#050814';
+          ctx.beginPath();
+          ctx.moveTo(0, canvas.height);
+          ctx.lineTo(0, 250);
+          ctx.lineTo(80, 230);
+          ctx.lineTo(160, 240);
+          ctx.lineTo(240, 220);
+          ctx.lineTo(320, 235);
+          ctx.lineTo(400, 225);
+          ctx.lineTo(480, 245);
+          ctx.lineTo(560, 235);
+          ctx.lineTo(canvas.width, 250);
+          ctx.lineTo(canvas.width, canvas.height);
+          ctx.closePath();
+          ctx.fill();
+
+          // Ground
+          ctx.fillStyle = '#020508';
+          ctx.fillRect(0, 260, canvas.width, canvas.height - 260);
+
+          t++;
+          requestAnimationFrame(draw);
+        }
+        draw();
+      }
+    });
+  </script>
+</body>
+</html>
